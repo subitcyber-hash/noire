@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-cream text-ink font-sans;
+  }
+  ::selection {
+    @apply bg-gold/30 text-ink;
+  }
+}
+
+@layer components {
+  .container-noire {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+  }
+  .eyebrow {
+    @apply font-sans text-[11px] md:text-xs uppercase tracking-[0.35em] text-gold;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-[11px] md:text-xs font-medium uppercase tracking-[0.25em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-cream hover:bg-charcoal;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-paper hover:bg-goldDark;
+  }
+  .btn-outline {
+    @apply btn border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-cream;
+  }
+  .btn-outline-light {
+    @apply btn border border-cream/40 text-cream hover:bg-cream hover:text-ink;
+  }
+  .section-line {
+    @apply mx-auto h-px w-16 bg-gold;
+  }
+  .input-noire {
+    @apply w-full border border-line bg-paper px-4 py-3.5 text-sm text-ink placeholder:text-stone/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold transition-colors;
+  }
+  .label-noire {
+    @apply block text-[11px] uppercase tracking-[0.2em] text-stone mb-2;
+  }
+}
+
+/* Gentle reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
