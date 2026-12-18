@@ -58,6 +58,7 @@ export const menu: MenuItem[] = [
       "Silky leek soup, chive oil, crème fraîche and toasted brioche crumbs.",
     price: 14,
     category: "starters",
+    vegetarian: true,
   },
 
   // ---------- Mains ----------
@@ -123,6 +124,7 @@ export const menu: MenuItem[] = [
       "Dark chocolate dome melted tableside over salted caramel heart and cocoa nib.",
     price: 16,
     category: "desserts",
+    vegetarian: true,
   },
   {
     id: "d2",
@@ -130,6 +132,7 @@ export const menu: MenuItem[] = [
     description: "Classic vanilla custard, caramelized sugar crust and almond tuile.",
     price: 13,
     category: "desserts",
+    vegetarian: true,
   },
   {
     id: "d3",
@@ -138,6 +141,7 @@ export const menu: MenuItem[] = [
       "Puff pastry, rum-caramel banana, chocolate crisps and brown sugar cream.",
     price: 14,
     category: "desserts",
+    vegetarian: true,
   },
   {
     id: "d4",
@@ -146,6 +150,7 @@ export const menu: MenuItem[] = [
       "Choux pastry, Madagascar vanilla ice cream, warm chocolate sauce and berries.",
     price: 14,
     category: "desserts",
+    vegetarian: true,
   },
 
   // ---------- Beverages ----------

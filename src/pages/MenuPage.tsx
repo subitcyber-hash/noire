@@ -4,7 +4,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { menu, menuCategories, type CategoryId } from "@/data/menu";
 import { images } from "@/data/images";
 import type { MenuItem } from "@/data/menu";
-import { Leaf } from "lucide-react";
+import { Leaf, Search, Sparkles, X } from "lucide-react";
 
 function DishRow({ item }: { item: MenuItem }) {
   return (
@@ -54,8 +54,30 @@ export default function MenuPage() {
   });
   const sectionRef = useReveal<HTMLDivElement>();
   const [active, setActive] = useState<CategoryId>("all");
+  const [query, setQuery] = useState("");
+  const [onlyVegetarian, setOnlyVegetarian] = useState(false);
+  const [onlySignature, setOnlySignature] = useState(false);
 
-  const visible = menu.filter((m) => active === "all" || m.category === active);
+  const q = query.trim().toLowerCase();
+  const visible = menu.filter(
+    (m) =>
+      (active === "all" || m.category === active) &&
+      (!onlyVegetarian || m.vegetarian) &&
+      (!onlySignature || m.signature) &&
+      (!q || `${m.name} ${m.description}`.toLowerCase().includes(q))
+  );
+  const filtersOn = q !== "" || onlyVegetarian || onlySignature || active !== "all";
+  const clearFilters = () => {
+    setQuery("");
+    setOnlyVegetarian(false);
+    setOnlySignature(false);
+    setActive("all");
+  };
+
+  const chip = (on: boolean) =>
+    `inline-flex items-center gap-2 px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] border transition-all duration-300 ${
+      on ? "bg-gold text-paper border-gold" : "border-line text-stone hover:border-gold hover:text-gold"
+    }`;
 
   return (
     <div ref={sectionRef}>
@@ -102,10 +124,57 @@ export default function MenuPage() {
             ))}
           </div>
 
+          <div className="max-w-3xl mx-auto mb-10 flex flex-col gap-4 sm:flex-row sm:items-center reveal">
+            <div className="relative flex-1">
+              <Search size={16} strokeWidth={1.5} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search dishes or ingredients…"
+                aria-label="Search the menu"
+                className="input-noire pl-11 pr-10 [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-stone hover:text-gold"
+                >
+                  <X size={14} strokeWidth={1.75} />
+                </button>
+              )}
+            </div>
+            <div className="flex gap-2">
+              <button type="button" aria-pressed={onlyVegetarian} onClick={() => setOnlyVegetarian((v) => !v)} className={chip(onlyVegetarian)}>
+                <Leaf size={13} strokeWidth={1.75} /> Vegetarian
+              </button>
+              <button type="button" aria-pressed={onlySignature} onClick={() => setOnlySignature((v) => !v)} className={chip(onlySignature)}>
+                <Sparkles size={13} strokeWidth={1.75} /> Signature
+              </button>
+            </div>
+          </div>
+
+          <p className="max-w-3xl mx-auto mb-2 text-xs uppercase tracking-[0.2em] text-stone" aria-live="polite">
+            {visible.length} {visible.length === 1 ? "dish" : "dishes"}
+            {filtersOn && (
+              <>
+                {" · "}
+                <button type="button" onClick={clearFilters} className="text-gold underline underline-offset-4">
+                  Clear filters
+                </button>
+              </>
+            )}
+          </p>
+
           {visible.length === 0 ? (
-            <p className="text-center text-stone py-20">
-              No dishes in this category right now — please check back soon.
-            </p>
+            <div className="text-center py-20">
+              <p className="text-stone">No dishes match your search.</p>
+              <button type="button" onClick={clearFilters} className="mt-6 btn-outline">
+                Clear filters
+              </button>
+            </div>
           ) : (
             <div className="max-w-3xl mx-auto reveal">
               {visible.map((item) => (

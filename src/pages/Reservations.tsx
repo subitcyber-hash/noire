@@ -3,6 +3,8 @@ import { useSeo } from "@/hooks/useSeo";
 import { useReveal } from "@/hooks/useReveal";
 import Select from "@/components/Select";
 import DatePicker from "@/components/DatePicker";
+import PhoneInput from "@/components/PhoneInput";
+import { isValidPhone } from "@/lib/phone";
 import { images } from "@/data/images";
 import { restaurant } from "@/config/restaurant";
 import { supabase } from "@/lib/supabase";
@@ -101,8 +103,8 @@ function TableReservationForm() {
     if (form.fullName.trim().length < 2) errs.fullName = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       errs.email = "Please enter a valid email address.";
-    if (form.phone.replace(/\D/g, "").length < 7)
-      errs.phone = "Please enter a valid phone number.";
+    if (!isValidPhone(form.phone))
+      errs.phone = "Please enter a valid phone number for the selected country.";
     if (!form.date) errs.date = "Please choose a date.";
     else if (form.date < todayLocal()) errs.date = "Please choose today or a future date.";
     else if (dayOfWeek(form.date) === 1) errs.date = "We are closed on Mondays — please choose another day.";
@@ -227,7 +229,21 @@ function TableReservationForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         {renderInput("fullName", "Full Name", { type: "text", placeholder: "Jane Doe", autoComplete: "name" })}
         {renderInput("email", "Email Address", { type: "email", placeholder: "jane@example.com", autoComplete: "email" })}
-        {renderInput("phone", "Phone Number", { type: "tel", placeholder: "+1 (555) 000-0000", autoComplete: "tel" })}
+        <div>
+          <label htmlFor={inputId("phone")} className="label-noire">Phone Number</label>
+          <PhoneInput
+            id={inputId("phone")}
+            value={form.phone}
+            onChange={(v) => set("phone", v)}
+            invalid={!!errors.phone}
+            describedBy={errors.phone ? `${inputId("phone")}-error` : undefined}
+          />
+          {errors.phone && (
+            <p id={`${inputId("phone")}-error`} role="alert" className="mt-2 text-xs text-red-700 flex items-center gap-1.5">
+              <AlertCircle size={12} /> {errors.phone}
+            </p>
+          )}
+        </div>
 
         <div>
           <label htmlFor={inputId("date")} className="label-noire">Reservation Date</label>
@@ -371,8 +387,8 @@ function EventInquiryForm() {
     if (form.fullName.trim().length < 2) errs.fullName = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       errs.email = "Please enter a valid email address.";
-    if (form.phone.replace(/\D/g, "").length < 7)
-      errs.phone = "Please enter a valid phone number.";
+    if (!isValidPhone(form.phone))
+      errs.phone = "Please enter a valid phone number for the selected country.";
     if (!form.eventType) errs.eventType = "Please choose an event type.";
     if (form.preferredDate && form.preferredDate < todayLocal())
       errs.preferredDate = "Please choose today or a future date.";
@@ -513,16 +529,12 @@ function EventInquiryForm() {
         </div>
         <div>
           <label htmlFor={inputId("phone")} className="label-noire">Phone Number</label>
-          <input
+          <PhoneInput
             id={inputId("phone")}
-            type="tel"
             value={form.phone}
-            onChange={(e) => set("phone", e.target.value)}
-            placeholder="+1 (555) 000-0000"
-            autoComplete="tel"
-            aria-invalid={!!errors.phone}
-            aria-describedby={errors.phone ? `${inputId("phone")}-error` : undefined}
-            className="input-noire"
+            onChange={(v) => set("phone", v)}
+            invalid={!!errors.phone}
+            describedBy={errors.phone ? `${inputId("phone")}-error` : undefined}
           />
           {err("phone")}
         </div>
