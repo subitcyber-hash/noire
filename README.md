@@ -37,3 +37,16 @@ Netlify / Cloudflare Pages: build command `npm run build`, publish directory `di
 1. Put your name and site in the `creator` export in `src/config/restaurant.ts` (shown in the footer).
 2. Replace the photos in `public/images/` (keep file names, or update `src/data/images.ts`).
 3. Everything else — hours, address, menu — is placeholder content for a fictional restaurant.
+
+## Live demo
+
+**https://noire.subit.site**
+
+*NOIRÉ is a fictional concept restaurant, built as a portfolio project.*
+
+## Screenshots
+
+| Desktop | Mobile |
+|---|---|
+| ![Home page on desktop](docs/home-desktop.png) | ![Home page on mobile](docs/home-mobile.png) |
+| ![Menu with search and dietary filter](docs/menu-desktop.png) | ![Reservation form on mobile](docs/reservation-mobile.png) |
