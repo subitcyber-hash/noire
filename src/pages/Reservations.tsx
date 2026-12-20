@@ -292,7 +292,7 @@ function TableReservationForm() {
           />
           <p className="mt-2 text-xs text-stone">
             For parties larger than 12, please use our{" "}
-            <button type="button" className="text-gold underline underline-offset-2" onClick={() => {
+            <button type="button" className="inline-block py-2 -my-2 text-goldDark underline underline-offset-2 hover:text-ink" onClick={() => {
               const tabs = document.getElementById("events-tab");
               tabs?.click();
             }}>

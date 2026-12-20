@@ -72,7 +72,7 @@ export default function About({ onNavigate }: PageProps) {
       </section>
 
       {/* Philosophy pillars */}
-      <section className="py-20 md:py-28 bg-paper border-y border-line">
+      <section className="py-20 md:py-32 bg-paper border-y border-line">
         <div className="container-noire">
           <SectionHeading
             eyebrow="Philosophy"
@@ -94,7 +94,7 @@ export default function About({ onNavigate }: PageProps) {
       </section>
 
       {/* Ingredients approach */}
-      <section className="py-24 md:py-32">
+      <section className="py-20 md:py-32">
         <div className="container-noire grid items-center gap-14 lg:grid-cols-2">
           <div className="order-2 lg:order-1 reveal">
             <p className="eyebrow mb-4">Sourcing</p>
@@ -134,7 +134,7 @@ export default function About({ onNavigate }: PageProps) {
       </section>
 
       {/* Chef */}
-      <section className="py-24 md:py-32 bg-charcoal text-cream">
+      <section className="py-20 md:py-32 bg-charcoal text-cream">
         <div className="container-noire grid items-center gap-14 lg:grid-cols-2">
           <div className="reveal">
             <img
@@ -169,7 +169,7 @@ export default function About({ onNavigate }: PageProps) {
       </section>
 
       {/* Interior gallery */}
-      <section className="py-24 md:py-32">
+      <section className="py-20 md:py-32">
         <div className="container-noire">
           <SectionHeading
             eyebrow="The Room"
@@ -198,7 +198,7 @@ export default function About({ onNavigate }: PageProps) {
       </section>
 
       {/* CTA */}
-      <section className="py-24 md:py-32 bg-paper border-t border-line text-center">
+      <section className="py-20 md:py-32 bg-paper border-t border-line text-center">
         <div className="container-noire reveal">
           <p className="eyebrow mb-5">Visit Us</p>
           <h2 className="font-serif text-3xl md:text-5xl text-ink max-w-2xl mx-auto leading-[1.15]">

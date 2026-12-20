@@ -30,7 +30,7 @@
     @apply btn bg-ink text-cream hover:bg-charcoal;
   }
   .btn-gold {
-    @apply btn bg-gold text-paper hover:bg-goldDark;
+    @apply btn bg-gold text-ink hover:bg-cream;
   }
   .btn-outline {
     @apply btn border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-cream;

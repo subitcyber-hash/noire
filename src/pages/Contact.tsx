@@ -106,15 +106,15 @@ export default function Contact() {
       </section>
 
       <section className="py-16 md:py-24">
-        <div className="container-noire grid gap-14 lg:grid-cols-5">
+        <div className="container-noire grid grid-cols-1 gap-12 lg:gap-14 lg:grid-cols-5">
           {/* Details */}
-          <aside className="lg:col-span-2 space-y-10 reveal">
+          <aside className="min-w-0 lg:col-span-2 space-y-10 reveal">
             <div>
               <h2 className="font-serif text-2xl text-ink mb-6">Details</h2>
               <ul className="space-y-6 text-sm">
                 <li className="flex gap-4">
                   <MapPin size={18} className="shrink-0 text-gold" strokeWidth={1.5} />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-[11px] uppercase tracking-[0.2em] text-stone mb-1">Address</span>
                     {restaurant.address.line1}, {restaurant.address.line2}<br />
                     {restaurant.address.city}, {restaurant.address.country}
@@ -122,25 +122,25 @@ export default function Contact() {
                 </li>
                 <li className="flex gap-4">
                   <Phone size={18} className="shrink-0 text-gold" strokeWidth={1.5} />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-[11px] uppercase tracking-[0.2em] text-stone mb-1">Phone</span>
-                    <a href={`tel:${restaurant.phoneHref}`} className="hover:text-gold transition-colors">
+                    <a href={`tel:${restaurant.phoneHref}`} className="inline-block py-2 -my-2 hover:text-gold transition-colors">
                       {restaurant.phone}
                     </a>
                   </span>
                 </li>
                 <li className="flex gap-4">
                   <Mail size={18} className="shrink-0 text-gold" strokeWidth={1.5} />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-[11px] uppercase tracking-[0.2em] text-stone mb-1">Email</span>
-                    <a href={`mailto:${restaurant.email}`} className="hover:text-gold transition-colors">
+                    <a href={`mailto:${restaurant.email}`} className="inline-block py-2 -my-2 hover:text-gold transition-colors [overflow-wrap:anywhere]">
                       {restaurant.email}
                     </a>
                   </span>
                 </li>
                 <li className="flex gap-4">
                   <Clock size={18} className="shrink-0 text-gold" strokeWidth={1.5} />
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-[11px] uppercase tracking-[0.2em] text-stone mb-1">Opening Hours</span>
                     {restaurant.hours.map((h) => (
                       <span key={h.days} className="block">
@@ -170,14 +170,14 @@ export default function Contact() {
               </span>
             </a>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               {restaurant.socials.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs uppercase tracking-[0.2em] text-stone border border-line px-4 py-2.5 hover:border-gold hover:text-gold transition-colors"
+                  className="text-xs uppercase tracking-[0.2em] text-stone border border-line px-4 py-3.5 hover:border-gold hover:text-gold transition-colors"
                 >
                   {s.label}
                 </a>
@@ -186,7 +186,7 @@ export default function Contact() {
           </aside>
 
           {/* Form */}
-          <div className="lg:col-span-3 reveal">
+          <div className="min-w-0 lg:col-span-3 reveal">
             {submitted ? (
               <div className="border border-line bg-paper px-8 py-14 text-center h-full flex flex-col items-center justify-center">
                 <CheckCircle2 size={52} strokeWidth={1} className="text-gold" />

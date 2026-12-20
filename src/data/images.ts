@@ -6,6 +6,7 @@ const img = (name: string) => `/images/${name}.jpg`;
 export const images = {
   heroDining: img("hero"),
   philosophyKitchen: img("kitchen"),
+  philosophyTable: img("ingredients"),
   gallery: [
     { src: img("gallery-1"), alt: "A window table set for two with a view over the valley" },
     { src: img("gallery-2"), alt: "Wine glasses hanging above the bar in warm light" },

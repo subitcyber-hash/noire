@@ -56,7 +56,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
         {/* Logo */}
         <button
           onClick={() => go("/")}
-          className={`font-serif text-2xl tracking-[0.18em] transition-colors ${
+          className={`font-serif text-2xl tracking-[0.18em] transition-colors py-3 -my-3 ${
             solid ? "text-ink" : "text-cream"
           }`}
           aria-label="NOIRÉ home"
@@ -70,7 +70,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
             <button
               key={link.href}
               onClick={() => go(link.href)}
-              className={`relative text-[12px] uppercase tracking-[0.22em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300 ${
+              className={`relative py-3 text-[12px] uppercase tracking-[0.22em] transition-colors after:absolute after:bottom-1.5 after:left-0 after:h-px after:bg-gold after:transition-all after:duration-300 ${
                 solid
                   ? "text-ink/80 hover:text-ink"
                   : "text-cream/85 hover:text-cream"
@@ -102,7 +102,7 @@ export default function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
         {/* Mobile hamburger */}
         <button
-          className={`md:hidden relative z-50 flex flex-col justify-center items-end gap-1.5 w-10 h-10 ${
+          className={`md:hidden relative z-50 flex flex-col justify-center items-end gap-1.5 w-11 h-11 -mr-1.5 pr-1.5 ${
             solid ? "text-ink" : "text-cream"
           }`}
           onClick={() => setOpen((v) => !v)}
