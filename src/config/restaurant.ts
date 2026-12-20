@@ -48,5 +48,5 @@ export const navLinks = [
 // Portfolio credit shown in the footer. Replace with your own name / site.
 export const creator = {
   name: "Subit Biswas",
-  href: "", // e.g. "https://your-portfolio.com" — leave empty for plain text
+  href: "https://subit.site/", // e.g. "https://subit.site/" — leave empty for plain text
 };
