@@ -19,8 +19,20 @@
     />
     <meta property="og:image" content="/images/hero.jpg" />
     <meta name="twitter:image" content="/images/hero.jpg" />
+    <style>
+      #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E1E1B;transition:opacity .7s ease,visibility .7s ease}
+      #splash.hide{opacity:0;visibility:hidden}
+      #splash .mark{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,8vw,3.25rem);letter-spacing:.22em;color:#F7F4EE;padding-left:.22em;opacity:0;animation:sp-in .9s .1s ease forwards}
+      #splash .line{height:1px;width:0;margin-top:1.1rem;background:#A58B62;animation:sp-line 1s .4s ease forwards}
+      #splash .tag{margin-top:1rem;font-family:'DM Sans',system-ui,sans-serif;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#A58B62;opacity:0;animation:sp-in .8s .8s ease forwards}
+      @keyframes sp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @keyframes sp-line{to{width:min(9rem,40vw)}}
+      @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}#splash{transition-duration:.01s}}
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true"><div class="mark">NOIRÉ</div><div class="line"></div><div class="tag">An Experience Beyond Taste</div></div>
+    <script>try{if(sessionStorage.getItem("noire-splash")){var e=document.getElementById("splash");e&&e.remove()}}catch(_){}</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
